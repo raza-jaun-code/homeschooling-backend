@@ -17,13 +17,14 @@ import java.util.List;
 @Setter
 @ToString
 @Builder
-public class User implements UserDetails {
+public class AppUsers implements UserDetails {
 
     @Id
     @SequenceGenerator(name = "user_seq",sequenceName = "user_seq",allocationSize=1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "user_seq")
     private Long id;
 
+    @Column(unique = true)
     private String username;
     private String password;
     private String firstName;

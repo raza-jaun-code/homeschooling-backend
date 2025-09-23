@@ -20,8 +20,8 @@ public class Parent {
     private Long id;
 
     @OneToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "id")
-    private User user;
+    @JoinColumn(name = "user_id")
+    private AppUsers appUsers;
 
 
     @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
