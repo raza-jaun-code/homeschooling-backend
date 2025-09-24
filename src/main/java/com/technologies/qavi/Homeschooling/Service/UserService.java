@@ -16,18 +16,21 @@ public class UserService {
     private final ApplicationUserDAO applicationUserDao;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final ParentService  parentService;
 
-    public UserService(PasswordConfig passwordConfig, ApplicationUserDAO applicationUserDao, AuthenticationManager authenticationManager, JwtService jwtService) {
+    public UserService(PasswordConfig passwordConfig, ApplicationUserDAO applicationUserDao, AuthenticationManager authenticationManager, JwtService jwtService, ParentService parentService) {
         this.passwordConfig = passwordConfig;
         this.applicationUserDao = applicationUserDao;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.parentService = parentService;
     }
 
 
     public AppUsers register(AppUsers appUsers){
         appUsers.setPassword(passwordConfig.passwordEncoder().encode(appUsers.getPassword()));
         AppUsers appUser = applicationUserDao.save(appUsers);
+        parentService.register(appUser);
         appUser.setPassword(null);
         return appUser;
     }

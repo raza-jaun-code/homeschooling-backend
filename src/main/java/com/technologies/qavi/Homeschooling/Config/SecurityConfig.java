@@ -32,7 +32,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable).authorizeHttpRequests(request->
-                request.requestMatchers("/welcome","/api/v1/login","/api/v1/register").permitAll().anyRequest().authenticated())
+                request.requestMatchers("/welcome","/api/v1/login","/api/v1/register").permitAll()
+                        .requestMatchers("/api/v1/course").hasAuthority("ROLE_USER")
+                        .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

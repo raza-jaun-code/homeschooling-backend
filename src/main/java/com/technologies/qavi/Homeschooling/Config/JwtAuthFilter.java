@@ -1,5 +1,7 @@
 package com.technologies.qavi.Homeschooling.Config;
 
+import com.technologies.qavi.Homeschooling.Auth.ApplicationUserService;
+import com.technologies.qavi.Homeschooling.Models.AppUsers;
 import com.technologies.qavi.Homeschooling.Service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -9,8 +11,6 @@ import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -21,9 +21,9 @@ import java.io.IOException;
 public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
-    private final UserDetailsService userDetailsService;
+    private final ApplicationUserService userDetailsService;
 
-    public JwtAuthFilter(JwtService jwtService, UserDetailsService userDetailsService){
+    public JwtAuthFilter(JwtService jwtService, ApplicationUserService userDetailsService){
         this.jwtService = jwtService;
         this.userDetailsService  = userDetailsService;
     }
@@ -43,7 +43,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         if(username != null && authentication == null) {
-            UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+            AppUsers userDetails = userDetailsService.loadUserByUsername(username);
 
             if (jwtService.isTokenValid(token, userDetails)) {
                 UsernamePasswordAuthenticationToken authenticationToken

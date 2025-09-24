@@ -1,6 +1,6 @@
 package com.technologies.qavi.Homeschooling.Auth;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import com.technologies.qavi.Homeschooling.Models.AppUsers;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -15,7 +15,7 @@ public class ApplicationUserService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public AppUsers loadUserByUsername(String username) throws UsernameNotFoundException {
         return applicationUserDao.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException(username));
     }
 }

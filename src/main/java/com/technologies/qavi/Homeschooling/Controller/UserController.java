@@ -13,13 +13,13 @@ public class UserController {
 
     private final UserService userService;
 
-    public UserController(UserService userService){
+    public UserController(UserService userService) {
         this.userService =userService;
     }
 
     @PostMapping("/register")
-    public AppUsers RegisterUser(@RequestBody AppUsers appUsers){
-        return userService.register(appUsers);
+    public AppUsers RegisterUserAsParent(@RequestBody AppUsers appUsers){
+          return userService.register(appUsers);
     }
 
     @PostMapping("/login")
