@@ -1,6 +1,7 @@
 package com.technologies.qavi.Homeschooling.Service;
 
 import com.technologies.qavi.Homeschooling.Auth.ApplicationUserDAO;
+import com.technologies.qavi.Homeschooling.Auth.ApplicationUserRoles;
 import com.technologies.qavi.Homeschooling.Config.PasswordConfig;
 import com.technologies.qavi.Homeschooling.Models.AppUsers;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -28,6 +29,8 @@ public class UserService {
 
 
     public AppUsers register(AppUsers appUsers){
+        appUsers.setRole(ApplicationUserRoles.ROLE_USER);
+        appUsers.setEnabled(true);
         appUsers.setPassword(passwordConfig.passwordEncoder().encode(appUsers.getPassword()));
         AppUsers appUser = applicationUserDao.save(appUsers);
         parentService.registerUserAsParent(appUser);

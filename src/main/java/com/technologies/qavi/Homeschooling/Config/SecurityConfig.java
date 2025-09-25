@@ -31,7 +31,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(AbstractHttpConfigurer::disable).authorizeHttpRequests(request->
+        http.csrf(AbstractHttpConfigurer::disable).cors(cors->{}).authorizeHttpRequests(request->
                 request.requestMatchers("/welcome","/api/v1/login","/api/v1/register").permitAll()
                         .requestMatchers("/api/v1/course").hasAuthority("ROLE_USER")
                         .anyRequest().authenticated())
