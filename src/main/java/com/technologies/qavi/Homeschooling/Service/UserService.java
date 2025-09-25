@@ -30,7 +30,7 @@ public class UserService {
     public AppUsers register(AppUsers appUsers){
         appUsers.setPassword(passwordConfig.passwordEncoder().encode(appUsers.getPassword()));
         AppUsers appUser = applicationUserDao.save(appUsers);
-        parentService.register(appUser);
+        parentService.registerUserAsParent(appUser);
         appUser.setPassword(null);
         return appUser;
     }
