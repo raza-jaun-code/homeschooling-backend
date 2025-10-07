@@ -2,10 +2,7 @@ package com.technologies.qavi.Homeschooling.Controller;
 
 import com.technologies.qavi.Homeschooling.Models.Course;
 import com.technologies.qavi.Homeschooling.Service.CourseService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/course")
@@ -20,5 +17,15 @@ public class CourseController {
     @PostMapping
     public Course addCourse(@RequestBody Course course){
         return courseService.saveCourse(course);
+    }
+
+    @PutMapping("/{courseID}")
+    public Course updateCourse(@RequestBody Course course, @PathVariable Long courseID){
+        return courseService.updateCourse(course,courseID);
+    }
+
+    @PostMapping("/{courseID}")
+    public String addCourse(@PathVariable Long courseID){
+        return courseService.deleteCourse(courseID);
     }
 }

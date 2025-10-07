@@ -9,6 +9,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class CourseService {
 
@@ -27,5 +29,27 @@ public class CourseService {
         Parent parent = parentRepository.findByAppUsers_Id(Id).orElseThrow();
         course.setParent(parent);
         return courseRepository.save(course);
+    }
+
+    public Course updateCourse(Course course, Long courseId){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        AppUsers userDetails = (AppUsers) auth.getPrincipal();
+        Long Id = userDetails.getId();
+        Parent parent = parentRepository.findByAppUsers_Id(Id).orElseThrow();
+        Optional<Course> courseFound = courseRepository.findById(courseId);
+        if(courseFound.isEmpty() || courseFound.get().getParent() != parent) return null;
+        course.setId(courseFound.get().getId());
+        return courseRepository.save(course);
+    }
+
+    public String deleteCourse(Long courseId){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        AppUsers userDetails = (AppUsers) auth.getPrincipal();
+        Long Id = userDetails.getId();
+        Parent parent = parentRepository.findByAppUsers_Id(Id).orElseThrow();
+        Optional<Course> courseFound = courseRepository.findById(courseId);
+        if(courseFound.isEmpty() || courseFound.get().getParent() != parent) return "Operation cannot be done.";
+        courseRepository.delete(courseFound.get());
+        return "Course deleted successfully";
     }
 }
