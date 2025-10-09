@@ -37,4 +37,15 @@ public class SubmissionService {
         submission.setStudent(student);
         return submissionRepository.save(submission);
     }
+
+    public Submission updateSubmission(SubmissionDTO submissionDTO, Long submissionId){
+        Submission submission = submissionRepository.findById(submissionId).orElseThrow();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        AppUsers appUser =  (AppUsers)authentication.getPrincipal();
+        Long id = appUser.getId();
+        Student student = studentRepository.findById(Math.toIntExact(id)).orElseThrow();
+        if(submission.getStudent() != student) return null;
+        submission.setSubmissionURL(submissionDTO.getSubmissionURL());
+        return submissionRepository.save(submission);
+    }
 }

@@ -20,4 +20,9 @@ public class SubmissionController {
         return submissionService.submit(submissionDTO,id);
     }
 
+    @PostMapping("{id}")
+    public Submission updateSubmit(@PathVariable Long id,@RequestBody SubmissionDTO submissionDTO){
+        return submissionService.updateSubmission(submissionDTO,id);
+    }
+
 }
