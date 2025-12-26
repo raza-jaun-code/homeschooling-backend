@@ -1,5 +1,6 @@
 package com.technologies.qavi.Homeschooling.Models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,5 +24,6 @@ public class Student {
 
     @ManyToOne
     @JoinColumn(name = "parent_id", referencedColumnName = "id")
+    @JsonBackReference
     private Parent parent;
 }

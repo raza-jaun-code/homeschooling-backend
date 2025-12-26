@@ -19,4 +19,6 @@ public class StudentController {
     public long trackProgress(@PathVariable Long id){
         return studentService.trackingProgress(id);
     }
+
+
 }

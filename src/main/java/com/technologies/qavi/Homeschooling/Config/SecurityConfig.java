@@ -33,7 +33,10 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable).cors(cors->{}).authorizeHttpRequests(request->
                 request.requestMatchers("/welcome","/api/v1/login","/api/v1/register").permitAll()
-                        .requestMatchers("/api/v1/course").hasAuthority("ROLE_USER")
+                        .requestMatchers("/api/v1/admin/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/v1/submission/all-submissions","/api/v1/assignment/student/**").hasAnyAuthority("ROLE_USER","ROLE_STUDENT")
+                        .requestMatchers("/api/v1/submission/**","/api/v1/marks/student/average-marks").hasAuthority("ROLE_STUDENT")
+                        .requestMatchers("/api/v1/course","/api/v1/parent/signup", "/api/v1/assignment","/api/v1/assignment/**","/api/v1/marks/mark").hasAuthority("ROLE_USER")
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

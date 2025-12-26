@@ -23,4 +23,5 @@ public class ParentController {
         return parentService.registerUserAsStudent(appUser);
     }
 
+
 }

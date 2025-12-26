@@ -24,7 +24,7 @@ public class AdminController {
 
     @GetMapping
     public ResponseEntity<List<AppUsers>> getAllParents(){
-        AppUsers currentUser = (AppUsers) SecurityContextHolder.getContext().getAuthentication();
+        AppUsers currentUser = (AppUsers) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Collection<? extends GrantedAuthority> authorities = currentUser.getAuthorities();
         if(!authorities.contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) return ResponseEntity.badRequest().build();
         List<AppUsers> allParents = adminService.displayAllParents();
@@ -33,7 +33,7 @@ public class AdminController {
 
     @PostMapping("/course")
     public ResponseEntity<AdminCourses> addCourseAsAdmin(@RequestBody AdminCourses course){
-        AppUsers currentUser = (AppUsers) SecurityContextHolder.getContext().getAuthentication();
+        AppUsers currentUser = (AppUsers) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Collection<? extends GrantedAuthority> authorities = currentUser.getAuthorities();
         if(!authorities.contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) return ResponseEntity.badRequest().build();
         AdminCourses savedCourse = adminService.addCourse(course);

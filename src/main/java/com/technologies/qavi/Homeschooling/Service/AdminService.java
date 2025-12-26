@@ -38,7 +38,7 @@ public class AdminService {
     }
 
     public List<AppUsers> displayAllParents(){
-        List<Parent>  parents = parentRepository.findAll();
+        List<Parent> parents = parentRepository.findAll();
         List<AppUsers> parentsUsers = new ArrayList<>();
         for(Parent parent:parents){
             Optional<AppUsers> parentUser = appUsersRepository.findById(parent.getAppUsers().getId());

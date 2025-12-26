@@ -29,6 +29,7 @@ public class JwtService {
                 = new HashMap<>();
         return Jwts
                 .builder()
+                .claim("role",appUsers.getRole())
                 .claims()
                 .add(claims)
                 .subject(appUsers.getUsername())
